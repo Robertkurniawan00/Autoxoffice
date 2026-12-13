@@ -2,9 +2,9 @@
 
 Desktop Office Suite built with Python & PySide6 featuring three unified standalone applications:
 
-- **`AutoXsheet/`** — Spreadsheet, Dynamic Arrays, Econometrics (`SPSS`, `EViews`, `SmartPLS`, `AMOS`), Accounting & Global Tax Studio, SQL/REST Connectors, Code Transpiler & MCP Server.
-- **`AutoXword/`** — Rich Document Editor (`.docx` OOXML reader/writer), Academic/Skripsi Writing Studio (`BibTeX`, 5 citation styles, 4-4-3-3 thesis formatting), Readability & Accessibility Auditing, Mail Merge & MCP Server.
-- **`AutoXslide/`** — Native Presentation Editor (`.pptx` OOXML reader/writer), Vector Stage & Presenter Console, Aesthetic AI Slide Maker (offline zero-credit synthesizer + `Ollama` / `LM Studio` / `llama.cpp` / Cloud LLM APIs, Hero/Card-Grid/Timeline layouts), Deck Auditing & MCP Server.
+- **`AutoXsheet/`**: Spreadsheet, Dynamic Arrays, Econometrics (`SPSS`, `EViews`, `SmartPLS`, `AMOS`), Accounting & Global Tax Studio, SQL/REST Connectors, Code Transpiler & MCP Server.
+- **`AutoXword/`**: Rich Document Editor (`.docx` OOXML reader/writer), Academic/Skripsi Writing Studio (`BibTeX`, 5 citation styles, 4-4-3-3 thesis formatting), Readability & Accessibility Auditing, Mail Merge & MCP Server.
+- **`AutoXslide/`**: Native Presentation Editor (`.pptx` OOXML reader/writer), Vector Stage & Presenter Console, Aesthetic AI Slide Maker (offline zero-credit synthesizer + `Ollama` / `LM Studio` / `llama.cpp` / Cloud LLM APIs, Hero/Card-Grid/Timeline layouts), Deck Auditing & MCP Server.
 
 ## Requirements
 
@@ -20,9 +20,9 @@ pip install PySide6 openpyxl
 
 Double-click any launcher in the repository root (or run inside each app folder):
 
-- `Open_AutoXsheet.bat` — launches `AutoXsheet`
-- `Open_AutoXword.bat` — launches `AutoXword`
-- `Open_AutoXslide.bat` — launches `AutoXslide`
+- `Open_AutoXsheet.bat`: launches `AutoXsheet`
+- `Open_AutoXword.bat`: launches `AutoXword`
+- `Open_AutoXslide.bat`: launches `AutoXslide`
 
 Or run via Python:
 

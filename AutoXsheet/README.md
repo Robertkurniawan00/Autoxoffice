@@ -18,7 +18,7 @@ Portable Desktop Spreadsheet, Econometrics & Automation Studio for Windows.
 
 ## Quick Start (Portable)
 1. Double-click `Open_AutoXsheet.bat` (or `AutoXsheet_Portable.exe` inside the portable distribution).
-2. A blank workbook opens automatically — press `Ctrl+N` / `Ctrl+O` to create or open any `.xlsx`, `.csv`, `.tsv`, `.json`, or `.db` file.
+2. A blank workbook opens automatically; press `Ctrl+N` / `Ctrl+O` to create or open any `.xlsx`, `.csv`, `.tsv`, `.json`, or `.db` file.
 3. Settings are saved locally in `portable_config.json` in the application folder (no Windows Registry edits required).
 
 ## Key Shortcuts

@@ -8,8 +8,8 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Dict, Optional
 
-from PySide6.QtCore import QByteArray, QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPen, QPixmap
+from PySide6.QtCore import QByteArray, QPointF, Qt
+from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
 
@@ -198,39 +198,79 @@ def get_svg_icon(name: str, pack_id: Optional[str] = None, size: int = 24) -> QI
 
 
 def _draw_brand_logo(painter: QPainter) -> None:
-    """Draw the unified AutoX Office brand emblem (AutoXword Sapphire Document) on a 24x24 canvas."""
-    bg_grad = QLinearGradient(2.0, 2.0, 22.0, 22.0)
-    bg_grad.setColorAt(0.0, QColor("#3B82F6"))
-    bg_grad.setColorAt(0.55, QColor("#185ABD"))
-    bg_grad.setColorAt(1.0, QColor("#103A7E"))
-    painter.setPen(QPen(QColor("#93C5FD"), 0.85))
-    painter.setBrush(bg_grad)
-    painter.drawRoundedRect(QRectF(2.0, 2.0, 20.0, 20.0), 5.0, 5.0)
-
-    # Top luminous sheen highlight
+    """Draw the 3D Fluent folded-ribbon 'W' brand emblem on a 24x24 transparent canvas."""
+    painter.save()
     painter.setPen(Qt.PenStyle.NoPen)
-    painter.setBrush(QColor(255, 255, 255, 32))
-    painter.drawRoundedRect(QRectF(3.2, 2.7, 17.6, 5.0), 3.0, 3.0)
 
-    # Right domain glyph: clean crisp document lines inside a subtle page panel
-    painter.setPen(QPen(QColor(255, 255, 255, 195), 1.45, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-    painter.drawLine(QPointF(13.4, 7.2), QPointF(20.0, 7.2))
-    painter.drawLine(QPointF(13.4, 10.4), QPointF(20.0, 10.4))
-    painter.drawLine(QPointF(13.4, 13.6), QPointF(20.0, 13.6))
-    painter.drawLine(QPointF(13.4, 16.8), QPointF(17.8, 16.8))
+    # Back-to-front overlapping ribbon strokes for authentic 3D folded 'W'
+    # 1. Outer-left downward leg (deep cobalt blue)
+    p1 = QPainterPath()
+    p1.moveTo(1.8, 4.6)
+    p1.lineTo(5.6, 4.6)
+    p1.lineTo(9.2, 18.6)
+    p1.quadTo(9.4, 19.8, 7.8, 19.9)
+    p1.quadTo(6.3, 19.9, 5.9, 18.7)
+    p1.closeSubpath()
+    g1 = QLinearGradient(2.0, 4.6, 8.6, 19.8)
+    g1.setColorAt(0.0, QColor("#0B4F9E"))
+    g1.setColorAt(1.0, QColor("#093573"))
+    painter.fillPath(p1, g1)
 
-    # Shared left floating AutoX monogram badge + bold crisp "X"
-    tile_grad = QLinearGradient(1.6, 5.2, 12.0, 18.8)
-    tile_grad.setColorAt(0.0, QColor("#1E293B"))
-    tile_grad.setColorAt(1.0, QColor("#0B1120"))
-    painter.setPen(QPen(QColor("#93C5FD"), 0.75))
-    painter.setBrush(tile_grad)
-    painter.drawRoundedRect(QRectF(1.6, 5.2, 10.4, 13.6), 3.0, 3.0)
+    # 2. Inner-left ascending leg + rounded top valley fold (royal blue)
+    p2 = QPainterPath()
+    p2.moveTo(5.9, 18.4)
+    p2.quadTo(6.6, 20.2, 8.3, 19.8)
+    p2.lineTo(12.2, 6.6)
+    p2.quadTo(12.6, 4.6, 10.6, 4.5)
+    p2.quadTo(9.2, 4.5, 8.8, 6.1)
+    p2.closeSubpath()
+    g2 = QLinearGradient(6.2, 19.6, 12.2, 4.6)
+    g2.setColorAt(0.0, QColor("#0E5AB8"))
+    g2.setColorAt(1.0, QColor("#1D88E5"))
+    painter.fillPath(p2, g2)
 
-    x_pen = QPen(QColor("#FFFFFF"), 1.85, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
-    painter.setPen(x_pen)
-    painter.drawLine(QPointF(4.4, 8.4), QPointF(9.2, 15.6))
-    painter.drawLine(QPointF(9.2, 8.4), QPointF(4.4, 15.6))
+    # 3. Inner-right descending leg (folded over center crest)
+    p3 = QPainterPath()
+    p3.moveTo(9.3, 5.2)
+    p3.quadTo(10.8, 4.0, 12.5, 5.1)
+    p3.lineTo(16.6, 18.4)
+    p3.quadTo(16.9, 19.9, 15.1, 20.0)
+    p3.quadTo(13.6, 20.0, 13.1, 18.6)
+    p3.closeSubpath()
+    g3 = QLinearGradient(9.8, 4.5, 16.0, 19.8)
+    g3.setColorAt(0.0, QColor("#29B6F6"))
+    g3.setColorAt(0.45, QColor("#1976D2"))
+    g3.setColorAt(1.0, QColor("#0D47A1"))
+    painter.fillPath(p3, g3)
+
+    # Subtle fold shadow inside center crest
+    fold_sh = QPainterPath()
+    fold_sh.moveTo(10.4, 5.2)
+    fold_sh.lineTo(11.6, 5.2)
+    fold_sh.lineTo(13.2, 10.8)
+    fold_sh.lineTo(11.6, 10.2)
+    fold_sh.closeSubpath()
+    painter.fillPath(fold_sh, QColor(9, 44, 98, 95))
+
+    # 4. Outer-right sweeping ascender wing with curved crest (bright azure -> cyan highlight)
+    p4 = QPainterPath()
+    p4.moveTo(13.1, 18.3)
+    p4.quadTo(14.0, 20.2, 15.9, 19.7)
+    p4.lineTo(17.1, 18.7)
+    p4.lineTo(22.1, 3.8)
+    p4.lineTo(19.3, 3.8)
+    p4.quadTo(17.9, 3.8, 17.3, 5.4)
+    p4.closeSubpath()
+    g4 = QLinearGradient(14.0, 19.5, 21.6, 3.8)
+    g4.setColorAt(0.0, QColor("#0284C7"))
+    g4.setColorAt(0.6, QColor("#0EA5E9"))
+    g4.setColorAt(1.0, QColor("#38BDF8"))
+    painter.fillPath(p4, g4)
+
+    # Crisp edge highlight along top-right wing
+    painter.setPen(QPen(QColor(186, 230, 253, 150), 0.45))
+    painter.drawLine(QPointF(17.4, 5.4), QPointF(19.3, 3.9))
+    painter.restore()
 
 
 def make_app_window_icon() -> QIcon:

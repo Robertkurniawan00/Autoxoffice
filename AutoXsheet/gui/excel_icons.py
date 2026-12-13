@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from PySide6.QtCore import QByteArray, QPointF, QRectF, Qt
 from PySide6.QtGui import (
-    QColor, QIcon, QLinearGradient, QPainter, QPen, QPixmap
+    QColor, QIcon, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
 )
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QApplication
@@ -144,45 +144,90 @@ def _lighten_for_dark(hex_col: str) -> str:
 
 
 # ----------------------------------------------------------------------------
-# UNIFIED AUTOX OFFICE BRAND LOGO: Squircle + Floating "X" Emblem + Sheet Grid
+# BRAND LOGO: 3D Fluent Faceted Emerald 'X' with Crystal Grid Wings
 # ----------------------------------------------------------------------------
 def _draw_brand_logo(p: QPainter) -> None:
-    """Draw the unified AutoX Office brand emblem (AutoXsheet Emerald Grid) on a 24x24 canvas."""
-    bg_grad = QLinearGradient(2.0, 2.0, 22.0, 22.0)
-    bg_grad.setColorAt(0.0, QColor("#21A366"))
-    bg_grad.setColorAt(0.55, QColor("#107C41"))
-    bg_grad.setColorAt(1.0, QColor("#0B532D"))
-    p.setPen(QPen(QColor("#6EE7B7"), 0.85))
-    p.setBrush(bg_grad)
-    p.drawRoundedRect(QRectF(2.0, 2.0, 20.0, 20.0), 5.0, 5.0)
-
-    # Top luminous sheen highlight
+    """Draw the 3D Fluent faceted emerald 'X' brand emblem on a 24x24 transparent canvas."""
+    p.save()
     p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(QColor(255, 255, 255, 32))
-    p.drawRoundedRect(QRectF(3.2, 2.7, 17.6, 5.0), 3.0, 3.0)
 
-    # Right domain glyph: 2x3 crisp spreadsheet grid
-    p.setPen(QPen(QColor(255, 255, 255, 195), 0.85))
-    p.setBrush(QColor(255, 255, 255, 70))
-    p.drawRoundedRect(QRectF(13.0, 6.2, 3.3, 3.0), 0.7, 0.7)
-    p.drawRoundedRect(QRectF(17.1, 6.2, 3.3, 3.0), 0.7, 0.7)
-    p.setBrush(QColor(255, 255, 255, 38))
-    for gy in (10.5, 14.8):
-        p.drawRoundedRect(QRectF(13.0, gy, 3.3, 3.0), 0.7, 0.7)
-        p.drawRoundedRect(QRectF(17.1, gy, 3.3, 3.0), 0.7, 0.7)
+    # Back X Layer: two deep intersecting emerald ribbons
+    back_r = QPainterPath()
+    back_r.moveTo(15.2, 2.2)
+    back_r.lineTo(19.6, 2.2)
+    back_r.lineTo(8.8, 21.8)
+    back_r.lineTo(4.4, 21.8)
+    back_r.closeSubpath()
+    gb_r = QLinearGradient(18.0, 2.2, 5.0, 21.8)
+    gb_r.setColorAt(0.0, QColor("#169B56"))
+    gb_r.setColorAt(1.0, QColor("#0A5C32"))
+    p.fillPath(back_r, gb_r)
 
-    # Shared left floating AutoX monogram badge + bold crisp "X"
-    tile_grad = QLinearGradient(1.6, 5.2, 12.0, 18.8)
-    tile_grad.setColorAt(0.0, QColor("#1E293B"))
-    tile_grad.setColorAt(1.0, QColor("#0B1120"))
-    p.setPen(QPen(QColor("#A7F3D0"), 0.75))
-    p.setBrush(tile_grad)
-    p.drawRoundedRect(QRectF(1.6, 5.2, 10.4, 13.6), 3.0, 3.0)
+    back_l = QPainterPath()
+    back_l.moveTo(4.4, 2.2)
+    back_l.lineTo(8.8, 2.2)
+    back_l.lineTo(19.6, 21.8)
+    back_l.lineTo(15.2, 21.8)
+    back_l.closeSubpath()
+    gb_l = QLinearGradient(5.0, 2.2, 18.0, 21.8)
+    gb_l.setColorAt(0.0, QColor("#21B36B"))
+    gb_l.setColorAt(0.5, QColor("#0E6E3D"))
+    gb_l.setColorAt(1.0, QColor("#064E29"))
+    p.fillPath(back_l, gb_l)
 
-    x_pen = QPen(QColor("#FFFFFF"), 1.85, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
-    p.setPen(x_pen)
-    p.drawLine(QPointF(4.4, 8.4), QPointF(9.2, 15.6))
-    p.drawLine(QPointF(9.2, 8.4), QPointF(4.4, 15.6))
+    # Front Left Chevron Wing '>' with subtle cell-grid etching
+    wing_l = QPainterPath()
+    wing_l.moveTo(2.0, 5.2)
+    wing_l.lineTo(6.3, 5.2)
+    wing_l.lineTo(11.6, 12.0)
+    wing_l.lineTo(6.3, 18.8)
+    wing_l.lineTo(2.0, 18.8)
+    wing_l.lineTo(7.4, 12.0)
+    wing_l.closeSubpath()
+    gl = QLinearGradient(2.0, 5.2, 11.6, 18.8)
+    gl.setColorAt(0.0, QColor("#0F7A43"))
+    gl.setColorAt(0.55, QColor("#189F59"))
+    gl.setColorAt(1.0, QColor("#084F2A"))
+    p.fillPath(wing_l, gl)
+
+    p.save()
+    p.setClipPath(wing_l)
+    p.setPen(QPen(QColor(167, 243, 208, 95), 0.55))
+    for dy in (8.2, 12.0, 15.8):
+        p.drawLine(QPointF(1.5, dy), QPointF(12.0, dy))
+    p.drawLine(QPointF(4.4, 5.0), QPointF(9.6, 12.0))
+    p.drawLine(QPointF(9.6, 12.0), QPointF(4.4, 19.0))
+    p.restore()
+
+    # Front Right Chevron Wing '<' (brighter luminous emerald/mint)
+    wing_r = QPainterPath()
+    wing_r.moveTo(22.0, 5.2)
+    wing_r.lineTo(17.7, 5.2)
+    wing_r.lineTo(12.4, 12.0)
+    wing_r.lineTo(17.7, 18.8)
+    wing_r.lineTo(22.0, 18.8)
+    wing_r.lineTo(16.6, 12.0)
+    wing_r.closeSubpath()
+    gr = QLinearGradient(12.4, 5.2, 22.0, 18.8)
+    gr.setColorAt(0.0, QColor("#6EE7B7"))
+    gr.setColorAt(0.5, QColor("#22C55E"))
+    gr.setColorAt(1.0, QColor("#107C41"))
+    p.fillPath(wing_r, gr)
+
+    p.save()
+    p.setClipPath(wing_r)
+    p.setPen(QPen(QColor(236, 253, 245, 125), 0.55))
+    for dy in (8.2, 12.0, 15.8):
+        p.drawLine(QPointF(12.0, dy), QPointF(22.5, dy))
+    p.drawLine(QPointF(19.6, 5.0), QPointF(14.4, 12.0))
+    p.drawLine(QPointF(14.4, 12.0), QPointF(19.6, 19.0))
+    p.restore()
+
+    # Crisp glass edge highlights on front wings
+    p.setPen(QPen(QColor(167, 243, 208, 165), 0.55))
+    p.drawPath(wing_l)
+    p.drawPath(wing_r)
+    p.restore()
 
 
 def make_app_window_icon() -> QIcon:

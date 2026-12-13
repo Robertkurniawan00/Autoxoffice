@@ -7,8 +7,8 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Any, Dict, Tuple
 
-from PySide6.QtCore import QByteArray, QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtCore import QByteArray, Qt
+from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPainterPath, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
 
@@ -79,44 +79,68 @@ def set_active_icon_pack(pack_id: str) -> None:
 
 
 def _draw_brand_logo(p: QPainter) -> None:
-    """Draw the unified AutoX Office brand emblem (AutoXslide Coral Deck) on a 24x24 canvas."""
-    bg_grad = QLinearGradient(2.0, 2.0, 22.0, 22.0)
-    bg_grad.setColorAt(0.0, QColor("#F97316"))
-    bg_grad.setColorAt(0.55, QColor("#D24726"))
-    bg_grad.setColorAt(1.0, QColor("#9A3412"))
-    p.setPen(QPen(QColor("#FDBA74"), 0.85))
-    p.setBrush(bg_grad)
-    p.drawRoundedRect(QRectF(2.0, 2.0, 20.0, 20.0), 5.0, 5.0)
-
-    # Top luminous sheen highlight
+    """Draw the 3D Fluent folded-ribbon 'P' brand emblem on a 24x24 transparent canvas."""
+    p.save()
     p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(QColor(255, 255, 255, 32))
-    p.drawRoundedRect(QRectF(3.2, 2.7, 17.6, 5.0), 3.0, 3.0)
 
-    # Right domain glyph: presentation slide frame + crisp Play prism
-    p.setPen(QPen(QColor(255, 255, 255, 195), 0.9))
-    p.setBrush(QColor(255, 255, 255, 42))
-    p.drawRoundedRect(QRectF(12.8, 6.4, 7.6, 11.2), 1.4, 1.4)
+    # 1. Vertical Spine Pillar (deep crimson-terracotta -> vibrant coral)
+    stem = QPainterPath()
+    stem.moveTo(4.0, 4.4)
+    stem.quadTo(4.0, 2.2, 6.2, 2.2)
+    stem.lineTo(9.2, 2.2)
+    stem.lineTo(9.2, 21.8)
+    stem.lineTo(5.0, 21.8)
+    stem.quadTo(4.0, 21.8, 4.0, 20.6)
+    stem.closeSubpath()
+    gs = QLinearGradient(4.0, 2.2, 9.2, 21.8)
+    gs.setColorAt(0.0, QColor("#E04F26"))
+    gs.setColorAt(0.55, QColor("#C2410C"))
+    gs.setColorAt(1.0, QColor("#9A3412"))
+    p.fillPath(stem, gs)
 
-    tri = QPainterPath()
-    tri.moveTo(15.2, 9.2)
-    tri.lineTo(19.0, 12.0)
-    tri.lineTo(15.2, 14.8)
-    tri.closeSubpath()
-    p.fillPath(tri, QColor("#FFFFFF"))
+    # 2. Inner folded upper bridge & crescent bowl shadow
+    bridge = QPainterPath()
+    bridge.moveTo(4.0, 6.2)
+    bridge.quadTo(6.2, 2.2, 12.6, 2.2)
+    bridge.cubicTo(17.4, 2.2, 19.4, 5.0, 19.4, 9.2)
+    bridge.lineTo(15.2, 9.2)
+    bridge.cubicTo(15.2, 6.8, 13.8, 6.0, 11.4, 6.0)
+    bridge.lineTo(7.4, 6.0)
+    bridge.quadTo(5.0, 6.0, 4.0, 7.6)
+    bridge.closeSubpath()
+    gb = QLinearGradient(6.0, 2.2, 18.8, 9.6)
+    gb.setColorAt(0.0, QColor("#C2410C"))
+    gb.setColorAt(0.5, QColor("#EF5350"))
+    gb.setColorAt(1.0, QColor("#F59E0B"))
+    p.fillPath(bridge, gb)
 
-    # Shared left floating AutoX monogram badge + bold crisp "X"
-    tile_grad = QLinearGradient(1.6, 5.2, 12.0, 18.8)
-    tile_grad.setColorAt(0.0, QColor("#1E293B"))
-    tile_grad.setColorAt(1.0, QColor("#0B1120"))
-    p.setPen(QPen(QColor("#FDBA74"), 0.75))
-    p.setBrush(tile_grad)
-    p.drawRoundedRect(QRectF(1.6, 5.2, 10.4, 13.6), 3.0, 3.0)
+    # Inner deep crimson bowl depth under upper arch
+    inner_sh = QPainterPath()
+    inner_sh.moveTo(12.6, 6.0)
+    inner_sh.cubicTo(14.8, 6.0, 15.6, 7.4, 15.6, 9.4)
+    inner_sh.cubicTo(15.6, 11.0, 14.4, 12.0, 12.6, 12.0)
+    inner_sh.lineTo(14.4, 12.0)
+    inner_sh.cubicTo(17.0, 12.0, 18.0, 9.6, 17.2, 6.6)
+    inner_sh.cubicTo(16.4, 4.6, 14.6, 4.6, 12.6, 6.0)
+    p.fillPath(inner_sh, QColor("#B91C1C"))
 
-    x_pen = QPen(QColor("#FFFFFF"), 1.85, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
-    p.setPen(x_pen)
-    p.drawLine(QPointF(4.4, 8.4), QPointF(9.2, 15.6))
-    p.drawLine(QPointF(9.2, 8.4), QPointF(4.4, 15.6))
+    # 3. Foreground S-Curved Sweeping Bowl Ribbon (coral -> warm amber gold)
+    bowl = QPainterPath()
+    bowl.moveTo(4.0, 20.6)
+    bowl.cubicTo(4.2, 13.8, 6.8, 10.6, 11.8, 10.6)
+    bowl.cubicTo(14.8, 10.6, 16.0, 9.4, 15.6, 6.8)
+    bowl.cubicTo(15.2, 4.2, 13.4, 2.2, 11.2, 2.2)
+    bowl.lineTo(13.8, 2.2)
+    bowl.cubicTo(18.4, 2.2, 20.6, 5.2, 20.6, 9.6)
+    bowl.cubicTo(20.6, 13.8, 17.6, 16.2, 12.2, 16.2)
+    bowl.cubicTo(8.0, 16.2, 5.8, 18.2, 4.4, 21.4)
+    bowl.closeSubpath()
+    gw = QLinearGradient(4.2, 19.5, 20.4, 3.0)
+    gw.setColorAt(0.0, QColor("#EA580C"))
+    gw.setColorAt(0.55, QColor("#F97316"))
+    gw.setColorAt(1.0, QColor("#FBBF24"))
+    p.fillPath(bowl, gw)
+    p.restore()
 
 
 def make_app_window_icon() -> QIcon:
