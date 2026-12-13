@@ -1,0 +1,23 @@
+AutoXslide — Third-Party Open-Source Software Notices
+=====================================================
+
+AutoXslide includes or dynamically links against the following open-source software components:
+
+1. PySide6 / Qt for Python
+   - License: GNU Lesser General Public License v3.0 (LGPLv3)
+   - Website: https://wiki.qt.io/Qt_for_Python
+   - Note: Qt and PySide6 libraries are bundled dynamically in the `_internal/PySide6/` directory so end users may replace or relink compatible Qt libraries under LGPLv3 terms. Full LGPLv3 license text is available at https://www.gnu.org/licenses/lgpl-3.0.txt.
+
+2. shiboken6
+   - License: GNU Lesser General Public License v3.0 (LGPLv3)
+   - Website: https://doc.qt.io/qtforpython-6/shiboken6/
+   - Bundled dynamically in `_internal/shiboken6/`.
+
+3. Pillow (Python Imaging Library fork)
+   - License: Historical Permission Notice and Disclaimer (HPND) / MIT-CMU
+   - Website: https://python-pillow.org/
+   - Used during portable icon packaging (`_internal/PIL/`).
+
+4. Python Standard Library & Runtime (Python 3.12)
+   - License: Python Software Foundation License v2 (PSF)
+   - Website: https://www.python.org/psf/license/

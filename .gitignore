@@ -1,0 +1,34 @@
+# Python artifacts & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# PyInstaller & Portable build outputs
+build/
+dist/
+*.spec
+*.ico
+AutoXsheet/build/
+AutoXsheet/dist/
+AutoXword/build/
+AutoXword/dist/
+AutoXslide/build/
+AutoXslide/dist/
+
+# User runtime configs & sample artifacts
+portable_config.json
+autoxsheet_recipes.json
+autoxword_recipes.json
+autoxslide_recipes.json
+sample_*.xlsx
+sample_*.pptx
+sample_*.docx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
