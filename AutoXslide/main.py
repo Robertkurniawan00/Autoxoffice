@@ -25,7 +25,7 @@ def main() -> int:
             return 0
     if sys.platform == "win32":
         try:
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("AutoXslide.Desktop.Studio.1.0")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("AutoXslide.Desktop.Studio.2.0")
         except Exception:
             pass
     QGuiApplication.setHighDpiScaleFactorRoundingPolicy(
@@ -36,8 +36,10 @@ def main() -> int:
     cfg = load_portable_config()
     app.setPalette(build_slide_palette(str(cfg.get("theme", "obsidian_pro"))))
     app.setApplicationName("AutoXslide")
-    app.setWindowIcon(make_app_window_icon())
+    app_icon = make_app_window_icon()
+    app.setWindowIcon(app_icon)
     win = SlideMainWindow()
+    win.setWindowIcon(app_icon)
     if len(sys.argv) > 1 and not sys.argv[1].startswith("-"):
         win.open_any_data_file(sys.argv[1])
     win.show()
